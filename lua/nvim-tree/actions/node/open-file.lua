@@ -56,7 +56,7 @@ end
 ---@return integer|nil -- If a valid window was picked, return its id. If an
 ---       invalid window was picked / user canceled, return nil. If there are
 ---       no selectable windows, return -1.
-local function pick_win_id()
+function M.pick_win_id()
   local selectable = usable_win_ids()
 
   -- If there are no selectable windows: return. If there's only 1, return it without picking.
@@ -248,7 +248,7 @@ local function get_target_winid(mode)
     if type(config.g.actions.open_file.window_picker.picker) == "function" then
       target_winid = config.g.actions.open_file.window_picker.picker()
     else
-      target_winid = pick_win_id()
+      target_winid = M.pick_win_id()
     end
     if target_winid == nil then
       -- pick failed/cancelled
